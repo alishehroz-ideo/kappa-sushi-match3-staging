@@ -1857,7 +1857,7 @@
  * Their two modes (通常 / 繁忙チャレンジ) are kept: a clear in either is the stage's clear.
  * Display: their page lays itself out (loader.ts scales the frame only below 600 px of height). In the GameBull app's
  * expanded view their ♪ (top left) and stage plaque (top right) move inward, clear of the app's Done / collapse.
- * Sound: their default (muted on every load, their 音量設定 is the only switch) is kept as delivered.
+ * Sound: on by default (build 2, the user's request; their page starts muted), their 音量設定 stays the only switch.
  * ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
 const ksApi = window.KSGB;
 const ksEnv = window.KS_GB || {};
@@ -2295,15 +2295,39 @@ function ksShowReward(reward) {
   ksDialog(nodes, buttons);
 }
 
-/* ── sound: their default (muted on every load) and their 音量設定 are kept as delivered. Their stages start after a
- * GameBull answer, outside the player's tap: iPhone refuses their music there (trap W1), so with their sound on, the
- * next tap in the stage starts it (their own resumeBgm / enableMatchAudio); the audio session plays through the mute
- * switch (trap W2). ── */
+/* ── sound: ON by default (build 2, the user's request 2026-12-16: "the audio is off by default, turn it on"; their
+ * page starts muted on every load, as the other GameBull ports did: Yakitori build 3, trap W6). Their 音量設定 (their
+ * speaker, title and pause) stays the only switch; its ミュートする / 音をオンにする is remembered (KappaSushiMatch3_Muted;
+ * their page never saves its mute, their volume levels keep their own key). Browsers start audio only inside a tap:
+ * their sound bank (their enableMatchAudio) starts in the player's first tap anywhere, and their music element is
+ * unlocked in that tap (played silent and paused), so their beginGameBgm can start it when their stage opens after
+ * GameBull's answer; where a browser still refuses it there (iPhone, trap W1) the next tap in the stage starts it
+ * (their resumeBgm). The audio session plays through the phone's silent switch (trap W2). ── */
+const KS_MUTED_KEY = 'KappaSushiMatch3_Muted';
+{
+  let choice = null;
+  try { choice = localStorage.getItem(KS_MUTED_KEY); } catch { /* private mode: on */ }
+  if (choice !== '1') state.muted = false; // their own flag; their start-up resetStage() draws their speaker from it
+  ksLog(`Sound ${state.muted ? 'off (the player muted it before)' : 'on'}.`);
+}
+$('muteToggle').addEventListener('click', () => {  // after their own handler (theirs was added first)
+  try { localStorage.setItem(KS_MUTED_KEY, state.muted ? '1' : '0'); } catch { /* private mode */ }
+  ksLog('Sound ' + (state.muted ? 'off' : 'on') + ' (the player\'s choice, remembered).');
+});
 document.addEventListener('pointerdown', () => { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* n/a */ } }, { capture: true, once: true });
+let ksMusicUnlocked = false;
 for (const t of ['pointerup', 'touchend']) document.addEventListener(t, (e) => {
-  if (!e.isTrusted || state.muted || !state.started || state.paused || state.finishing || volumeDialog.open) return;
-  enableMatchAudio();
-  resumeBgm();
+  if (!e.isTrusted || state.muted) return;
+  enableMatchAudio(); // their audio context, created / resumed inside the tap
+  if (!ksMusicUnlocked && bgm.paused) {
+    ksMusicUnlocked = true;
+    const el = bgm;
+    el.muted = true;
+    const p = el.play();
+    const done = () => { if (bgm === el && !state.started) { el.pause(); el.currentTime = 0; } el.muted = false; };
+    if (p && p.then) p.then(done, done); else done();
+  }
+  if (state.started && !state.paused && !state.finishing && !volumeDialog.open) resumeBgm();
 }, { capture: true });
 
 /* ── start-up: GameBull's progress and their pictures behind the loading page; a launch that cannot play says so ── */

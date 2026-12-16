@@ -1,0 +1,2 @@
+// Written by vite.gamebull.config.ts from gamebull/sdk/env.ts. Never edit by hand.
+window.KS_GB=Object.freeze({"apiBase":"https://api.staging.g-b.store","gameId":"KAPPA_SUSHI_MATCH3","build":1,"dev":false,"pictures":["assets/BG/Background_premium_sushi.png","assets/BG/Background_sushi.jpg","assets/BG/kappa-restaurant-v2.png","assets/BG/sushi-counter.jpg","assets/characters/kappa-poses.png","assets/express.png","assets/kappa-official-logo.png"]});

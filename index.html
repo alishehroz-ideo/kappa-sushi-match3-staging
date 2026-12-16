@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- かっぱ寿司 3マッチゲーム, GameBull web build (Stage Mode). This page is the host-facing shell:
+     - the loading page (Unity IdeofuzionBridge template behaviour, playbook section 7): blurred backdrop baked from
+       their restaurant picture (assets/BG/kappa-restaurant-v2.png), spinner, tenant icon from /context (gameLogoUrl,
+       then gameBannerUrl) with the 4 s / 30 s clocks, their own icon (assets/brand/icon-original.png) as the built-in one;
+     - a fixed window filling the whole page (safe areas excepted) holding the game frame (app.html = their page). Their
+       page lays itself out in that window; only a window shorter than 600 px (landscape, very short windows) gets the
+       frame laid out 600 px tall and scaled down as a whole, so the game never scrolls;
+     - the gamebull:close relay (trap W18). -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#bd101b">
+<title>かっぱ寿司</title>
+<link rel="icon" type="image/png" href="./gb/favicon-DQTdM4Sd.png">
+  <script type="module" crossorigin src="./gb/index-DTLi2MBX.js"></script>
+  <link rel="stylesheet" crossorigin href="./gb/index-Cy-4ogu8.css">
+</head>
+<body>
+<div id="gb-box"><iframe id="gb-frame" title="かっぱ寿司" allow="autoplay; fullscreen; clipboard-write"></iframe></div>
+<div id="gb-loading">
+  <div id="unity-loading-bar">
+    <div id="unity-logo"><div id="gb-tenant-logo"></div><div id="gb-spinner"></div></div>
+    <div id="unity-progress-bar-empty"><div id="unity-progress-bar-full"></div></div>
+    <div id="unity-progress-percent">0%</div>
+  </div>
+</div>
+</body>
+</html>

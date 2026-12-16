@@ -1,0 +1,114 @@
+/* A miniature rail line fills toward the launch button. */
+.game .objective-bar #chargeButton {
+  position:relative; inset:auto; isolation:isolate; overflow:hidden; min-height:44px;
+  display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:1fr 1fr;
+  height:85%; padding:3px 5px; margin:0; gap:0 3px; border-radius:13px;
+  background:linear-gradient(165deg,#fffff8 8%,#fff4d5); box-shadow:inset 0 0 0 1px #cf8a34,0 2px 2px #9e65384d;
+}
+.game .objective-bar #chargeName { background:none; padding:0; color:#ac1710; text-align:left; font-size:clamp(11px,3.3vw,15px); letter-spacing:-.045em; }
+.game .objective-bar #chargeButton :is(#comboLabel,#usesLeft){font-size:clamp(10px,2.85vw,13px);letter-spacing:-.04em; }
+.game .objective-bar #chargeButton .charge-track {
+  grid-column:1/-1; margin:0 1px; margin-top:6px; position:relative; overflow:visible;
+  height:7px; background:repeating-linear-gradient(90deg,#b58e64 0 2px,#f3ddad 2px 6px); border:0;
+  border-block:1px solid #a46739; border-radius:3px;
+}
+#chargeButton #omakaseFill { border-radius:2px; background:linear-gradient(#ffbe38,#e53911); }
+#chargeButton .charge-track img {
+  width:31%; position:absolute; left:calc(var(--distance) * 69%); bottom:0;
+  filter:drop-shadow(0 1px 1px #6c2c0b75); transition:left .14s linear;
+}
+#chargeCall { display:none; }
+.game .objective-bar #chargeButton:is(.fully-charged,.in-service) {
+  height:89%; grid-template-columns:auto 1fr; padding:3px 7px;
+  background:linear-gradient(165deg,#ffed99,#ffbd34 58%,#ffa627);
+  box-shadow:inset 0 0 0 2px #fff2ab, inset 0 -5px 0 #ed861b,0 2px 0 #a74710,0 2px 6px #b56a1077;
+}
+#chargeButton:is(.fully-charged,.in-service)::after {
+  content:""; pointer-events:none; position:absolute; inset:-50% auto -50% -35%; width:22%;
+  background:linear-gradient(90deg,transparent,#fffff4a6,transparent); transform:skew(-17deg); animation:shine 2.6s ease-in-out infinite;
+}
+@keyframes shine { 0%,34% { left:-42%; } 73%,100% { left:135%; } }
+.game .objective-bar #chargeButton:is(.fully-charged,.in-service) #chargeName { color:#79200b; font-size:clamp(12px,3.85vw,17px); }
+#chargeButton:is(.fully-charged,.in-service) #comboLabel { display:none; }
+#chargeButton:is(.fully-charged,.in-service) #usesLeft { color:#682212; text-align:right; }
+.game .objective-bar #chargeButton:is(.fully-charged,.in-service) .charge-track { position:absolute; left:3%; bottom:12%; width:34%; border:0; background:none; }
+#chargeButton:is(.fully-charged,.in-service) .charge-track img { left:0; width:100%; }
+#chargeButton:is(.fully-charged,.in-service) #omakaseFill { display:none; }
+.game .objective-bar #chargeButton:is(.fully-charged,.in-service) #chargeCall {
+  display:block; grid-column:1/-1; font-size:clamp(12px,3.8vw,18px); font-weight:1000; line-height:1.3;
+  padding-left:36%; color:#ac120c; text-shadow:0 1px #ffedac; letter-spacing:-.05em;
+}
+/* Conductor cut-in replaces only the belt and objective while input is locked. */
+#departure:not([hidden]) {
+  display:flex; align-items:center; justify-content:center; gap:1%; pointer-events:none;
+  grid-row:4/6; grid-column:1; position:relative; isolation:isolate; z-index:7; overflow:hidden;
+  background:radial-gradient(ellipse at 19% 50%,#ff9d22,#da2811 35%,#a00911 80%);
+  border-block:3px solid #ffca54; box-shadow:inset 0 1px #fff4a8,inset 0 -1px #ffda72;
+  animation:station-flash 1250ms ease both;
+}
+.game .service-lane { grid-row:4; grid-column:1; }
+.game .objective-bar { grid-row:5; grid-column:1; }
+@keyframes station-flash { from { clip-path:inset(47% 0); opacity:.2; } 13%,88% { clip-path:inset(0); opacity:1; } to { opacity:0; clip-path:inset(0 0 0 100%); } }
+#departure::before,#departure::after { content:""; position:absolute; z-index:-1; pointer-events:none; }
+#departure::before { inset:-160% 30% -160% -26%; background:repeating-conic-gradient(#fff49445 0deg 8deg, transparent 10deg 22deg); animation:turn-rays 8s linear infinite; }
+@keyframes turn-rays { to { transform:rotate(1turn); } }
+#departure::after { inset:0; background:repeating-linear-gradient(174deg,transparent 0 11px,#fff0993b 12px,transparent 14px 17px); }
+.conductor { width:25%; height:100%; position:relative; align-self:flex-end; animation:jump-aboard .4s cubic-bezier(.2,.8,.27,1.3) both; }
+@keyframes jump-aboard { from {transform:translateY(90%) rotate(-18deg)} }
+.captain { position:absolute; bottom:-7%; left:0; height:89%; aspect-ratio:1; background:url("assets/characters/kappa-poses.png") left 16.6667% / 200% 700%; filter:drop-shadow(0 2px #75291670); }
+.rail-hat { position:absolute; height:25%; aspect-ratio:2; left:24%; top:4%; border:2px solid #28191f; border-radius:52% 45% 24% 23%; transform:rotate(8deg); background:linear-gradient(#224673,#122542 61%,#ffd654 62% 75%,#122542 78%); }
+.rail-hat::after { content:""; position:absolute; top:84%; left:1%; width:100%; height:35%; background:#121d2c; border-radius:12% 12% 50% 50%; border-bottom:2px solid #ffce45; }
+.rail-hat b { position:absolute; top:8%; left:35%; width:29%; aspect-ratio:1; background:radial-gradient(circle,#fff098,#eb9426); border:1px solid #92601f; border-radius:50%; }
+.departure-copy { display:grid; justify-items:center; transform:rotate(-4deg); font-weight:1000; line-height:1.3; text-align:center; white-space:nowrap; }
+#departure small { font-size:clamp(14px,4.4vw,22px); color:#fff3a6; text-shadow:0 2px #74100d; letter-spacing:.06em; }
+#departure b { font-size:min(8.1vw,39px); letter-spacing:-.08em; color:white; text-shadow:0 2px #9d1f0f,0 4px #73100b,0 5px 8px #6f120a; }
+#departure b span { color:#fff083; }
+#departure>img { width:23%; transform:rotate(-10deg); filter:drop-shadow(0 3px 2px #5d140c8f); animation:arrive .45s ease-out both; }
+@keyframes arrive { from {transform:translateX(-55%) scale(.6);opacity:0;} }
+
+/* Highlight the path and bring only the chosen sushi onto the trailing flatcar. */
+.express-journey { position:absolute; isolation:isolate; overflow:hidden; z-index:7; pointer-events:none; border-radius:3%; }
+.express-car { position:absolute; top:0; left:0; width:54%; aspect-ratio:4.48; z-index:3; will-change:transform; }
+.express-car .engine { position:absolute; width:58%; bottom:0; right:0; filter:drop-shadow(0 3px 2px #5020148c) drop-shadow(0 0 3px white); }
+.express-car .engine::after { content:none; }
+.express-car .wagon {
+  position:absolute; left:0; bottom:6%; width:43%; height:42%; border-radius:4px 4px 7px 7px;
+  border:2px solid #54241d; background:linear-gradient(#fff5e0 25%,#ec2314 30% 58%,#ffce53 60% 73%,#164a38 77%);
+  box-shadow:0 3px 2px #6b1d0b99;
+}
+.express-car .wagon::before { content:""; position:absolute; width:100%; left:0; bottom:85%; height:36%; border-radius:50%; background:white; border:2px solid #bc1d0f; }
+.wagon img { position:absolute; bottom:68%; width:44%; height:auto; filter:drop-shadow(0 1px 1px #90211877); }
+.wagon img:nth-child(1) {left:6%}
+.wagon img:nth-child(2) {left:49%}
+.wagon img:nth-child(3) {left:26%;bottom:130%}
+.gold-track {
+  position:absolute; top:55%; left:-24%; width:148%; height:2.6%; transform:rotate(-24.25deg);
+  background:repeating-linear-gradient(90deg,#ffc043 0 2%,transparent 2% 4%);
+  box-shadow:0 0 9px 3px #ffd01c,0 0 25px 7px #ff9d2255; border-block:2px solid #fffbc6;
+}
+.wind { position:absolute; right:78%; width:125%; height:80%; bottom:10%; background:linear-gradient(90deg,transparent,#ffb51599 45%,#ffeda1 85%); clip-path:polygon(0 7%,100% 0,100% 100%,4% 95%,64% 76%,0 52%,57% 43%); filter:drop-shadow(0 0 5px #ffef53); }
+.express-pickup { position:absolute; width:12%; aspect-ratio:1; object-fit:contain; opacity:0; z-index:4; filter:drop-shadow(0 0 3px white) drop-shadow(0 0 5px gold); }
+.express-glint { position:absolute; opacity:0; width:4.4%; aspect-ratio:1; background:radial-gradient(white,#fffb8f 40%,#ffbc19 66%); clip-path:polygon(50% 0,62% 36%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 36%); }
+/* A train carrying a real reserved plate brakes at the customer's seat. */
+.game.express-trip .lane-track { background:linear-gradient(transparent 70%,#ffca5b 71% 76%,#874115 77% 87%,#ffe5aa 88%),repeating-linear-gradient(105deg,#fee7ab 0 16px,#eab05e 16px 19px); }
+.game .service-lane .serving-plate.train-plate {
+  top:5%; left:0; width:calc(var(--belt) * 2.23); height:91%;
+  border:0; border-radius:0; background:url("assets/express.png") no-repeat right bottom/69% auto;
+  box-shadow:none; filter:drop-shadow(0 1px 1px #7b371789);
+}
+.game .train-plate::before {
+  content:""; position:absolute; left:0; bottom:5%; width:47%; height:22%;
+  background:linear-gradient(white 0 40%,#d61b18 43% 76%,#743012 77%); border-radius:0 0 7px 7px;
+}
+.game .train-plate img { width:43%; height:90%; left:1%; top:-6%; }
+.game .train-plate.unloaded img { visibility:hidden; }
+.game.express-trip .lane-track::after { display:none; }
+.game.express-trip #chainCheer { color:white; }
+@media(max-width:350px) {
+  .game .objective-bar #chargeButton { gap:0 2px; padding-inline:4px; }
+  .game .objective-bar #chargeButton:is(.fully-charged,.in-service) { padding-inline:5px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #departure:not([hidden]),#departure *,#departure::before,#chargeButton::after { animation:none!important; }
+  #chargeButton .charge-track img { transition:none; }
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#bd101b" />
+    <title>かっぱ寿司</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/icon-180.png" />
+    <meta property="og:title" content="かっぱ寿司" />
+    <meta property="og:image" content="assets/brand/thumbnail-1280x720.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="preload" as="image" href="assets/express.png" />
+    <link rel="stylesheet" href="styles.css?v=sushi-service-gb1" />
+    <link rel="stylesheet" href="tool-fixes.css?v=sushi-20261111-14-gb1" />
+    <link rel="stylesheet" href="tool-icon-fix.css?v=sushi-20261112-28-gb1" />
+    <link rel="stylesheet" href="counter.css?v=10-gb1" />
+    <link rel="stylesheet" href="kappa-theme.css?v=sound-25-gb1" />
+    <link rel="stylesheet" href="service-update.css?v=3-gb1" />
+    <link rel="stylesheet" href="express.css?v=2-gb1" />
+  </head>
+  <body>
+    <main class="game-shell" id="gameShell" aria-label="かっぱ寿司">
+      <section class="game" id="game">
+        <header class="topbar">
+          <button class="round-icon sound-button" id="soundButton" aria-label="音量設定" title="音量設定" aria-haspopup="dialog" aria-controls="volumeDialog">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="silent" d="m16 9 6 6m0-6-6 6"/><path class="quiet" d="M16 8q4 4 0 8"/><path class="loud" d="M19 5q7 7 0 14"/></g></svg>
+          </button>
+          <div class="shop-sign"><img class="brand-logo" src="assets/kappa-official-logo.png" alt="かっぱ寿司" width="534" height="100" /></div>
+          <div class="level-plaque"><span>ステージ</span><strong><b id="levelLabel">1</b></strong></div>
+        </header>
+
+        <div class="service-summary"><b id="orderMessage"></b><div id="progressPlates" aria-hidden="true"></div><span id="orderTime"></span><button id="pauseButton" type="button" aria-label="一時停止・遊び方">遊び方</button></div>
+        <section class="customer-order customer-counter" id="customerOrder" aria-label="5人のお客さまの注文"></section>
+
+        <section class="service-lane" id="serviceLane" aria-label="お寿司の配膳レーン">
+          <div class="lane-header"><b id="laneTitle">回転すしレーン</b><span id="laneStatus" role="status">そろえた寿司をお届け</span></div>
+          <div class="lane-track" id="laneTrack" aria-hidden="true"></div>
+          <b id="chainCheer" role="status" hidden></b>
+          <div id="collectionTray" class="collection-tray" role="group" aria-label="同じネタ3個で1皿。余りは次の手へ"></div>
+          <p class="hint" id="hint" role="status"></p>
+        </section>
+
+        <section class="objective-bar" aria-live="polite">
+          <div class="move-badge" id="moveBadge"><small>のこり</small><div class="move-readout"><strong id="moveLabel">15</strong><small>手</small></div></div>
+          <div class="objective"><img id="goalIcon" alt="" /><div><b id="gariGoal"></b><small id="goalNote"></small></div></div>
+          <button class="charge-button" id="chargeButton" type="button" disabled>
+            <strong id="chargeName">かっぱ特急</strong><span id="comboLabel"></span><span id="usesLeft"></span><span id="chargeCall"></span>
+            <span class="charge-track" aria-hidden="true"><i id="omakaseFill"></i><img src="assets/express.png" alt=""/></span>
+          </button>
+        </section>
+        <div id="departure" hidden aria-hidden="true">
+          <div class="conductor"><div class="captain"></div><i class="rail-hat"><b></b></i></div>
+          <div class="departure-copy"><small>出発進行！</small><b>かっぱ特急<span>！</span></b></div>
+          <img src="assets/express.png" alt=""/>
+        </div>
+        <section class="playfield">
+          <div class="board-wrap"><div class="board" id="board" role="grid" aria-label="マッチ3盤面"></div><div class="burst-layer" id="burstLayer" aria-hidden="true"></div><div class="score-layer" id="scoreLayer" aria-hidden="true"></div></div>
+        </section>
+
+        <section class="boosters" aria-label="道具">
+          <button class="booster booster-knife" data-booster="hammer"><img class="tool-icon tool-knife" src="assets/boosters/sushi_chef_knife.png" alt="" /><span>包丁</span><em id="hammerCount">1</em></button>
+          <button class="booster booster-plate" data-booster="shuffle"><svg viewBox="0 0 64 64" class="tool-icon" aria-hidden="true">
+            <ellipse cx="32" cy="35" rx="29" ry="16" fill="#9c4520"/><ellipse cx="32" cy="31" rx="29" ry="16" fill="#fff4ce" stroke="#b82516" stroke-width="4"/>
+            <ellipse cx="32" cy="30" rx="21" ry="11" fill="#fff" stroke="#e39155" stroke-width="1.5"/>
+            <path fill="#922414" d="M4 18Q9 5 24 5V1l13 6-13 6V9Q12 9 4 18M60 45Q55 58 40 58v5l-13-7 13-6v4q12 0 20-9"/>
+          </svg><span>お皿まわし</span><em id="shuffleCount"></em></button>
+          <button class="booster booster-wasabi" data-booster="bomb"><svg viewBox="0 0 64 64" class="tool-icon" aria-hidden="true">
+            <defs><linearGradient id="paste" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#ffff84"/><stop offset=".6" stop-color="#c7ed2a"/><stop offset="1" stop-color="#74a00c"/></linearGradient></defs>
+            <ellipse cx="32" cy="45" rx="30" ry="13" fill="#c39766" stroke="#70512d" stroke-width="2"/><ellipse cx="32" cy="42" rx="30" ry="12" fill="#fffaf0" stroke="#a67541" stroke-width="2"/>
+            <path d="M11 42Q9 36 16 30T24 19L34 5Q41 8 44 20Q51 23 50 31Q58 37 52 43Q32 55 11 42Z" fill="url(#paste)" stroke="#789319" stroke-width="1.8"/>
+            <path d="M16 31Q36 35 44 21M14 40Q37 45 51 31M23 22Q36 20 40 13" fill="none" stroke="#88a51b" stroke-width="2"/>
+          </svg><span>わさび玉</span><em id="bombCount"></em></button>
+        </section>
+
+        <section id="confirmTools" aria-label="道具の確認" hidden>
+          <b id="previewTitle"></b>
+          <button id="cancelTool" type="button">キャンセル</button>
+          <button id="confirmTool" type="button" aria-describedby="previewTitle hint">使う</button>
+        </section>
+      </section>
+
+      <div class="mission-layer" id="missionLayer" aria-hidden="true"></div>
+      <div class="opening-curtain" id="openingCurtain" aria-hidden="true"><i></i><i></i><b>おまかせ、はじまり！</b></div>
+
+      <section class="overlay intro" id="intro" aria-modal="true" role="dialog">
+        <div class="modal-card intro-card">
+          <h1 class="intro-logo"><img src="assets/kappa-official-logo.png" alt="かっぱ寿司" width="534" height="100" /></h1>
+          <img class="kappa-mascots" src="assets/characters/kappa-welcome.png" width="648" height="408" alt="かっぱ寿司のパー子ちゃんとカーくん" />
+          <p class="intro-message">寿司を3つそろえて、一皿お届け。<br>スワイプでも、隣同士を2タップでも遊べます。</p>
+          <div class="mode-picker" role="group" aria-label="遊び方を選択">
+            <button type="button" data-mode-choice="normal" aria-pressed="true"><b>通常</b><small>3席・手数でじっくり</small></button>
+            <button type="button" data-mode-choice="rush" aria-pressed="false"><b>繁忙チャレンジ</b><small>5席・遅れると怒って退店</small></button>
+          </div>
+          <p id="modeDescription" class="mode-description"></p>
+          <button class="primary-button" id="startButton">ステージをえらぶ</button>
+          <button class="volume-link" id="introVolume" aria-haspopup="dialog" aria-controls="volumeDialog">音量設定</button>
+        </div>
+      </section>
+
+      <section class="overlay hidden level-select" id="levelSelect" aria-modal="true" role="dialog" aria-label="ステージ選択">
+        <div class="modal-card level-select-card">
+          <h2>LEVEL</h2>
+          <p class="level-range" id="levelPageLabel">1 - 30 / 600</p>
+          <div class="level-grid" id="levelGrid" aria-label="ステージ一覧"></div>
+          <div class="level-select-controls">
+            <button class="selector-button" id="levelPrev" type="button" aria-label="前の30ステージ">‹</button>
+            <button class="selector-back" id="levelBackButton" type="button">もどる</button>
+            <button class="selector-button" id="levelNext" type="button" aria-label="次の30ステージ">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="overlay hidden" id="result" aria-modal="true" role="dialog">
+        <div class="modal-card result-card">
+          <p id="resultStage" class="clear-stage-label"></p>
+          <h2 id="resultTitle">LEVEL CLEAR!</h2>
+          <div class="clear-art" aria-hidden="true">
+            <div class="clear-rays"></div>
+            <div class="clear-scene">
+              <img class="clear-duo" src="assets/characters/kappa-cheer.png" alt="" width="720" height="384" />
+              <img class="clear-platter" src="assets/sushi-anime/platter.png" alt="" width="820" height="442" />
+            </div>
+            <div class="clear-glints"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <p id="resultReason"></p>
+          <strong id="resultScore"></strong>
+          <div class="result-stars" id="resultStars">☆☆☆</div>
+          <p id="resultText"></p>
+          <details id="starCriteria"><summary>星の獲得基準</summary><span id="starThresholds"></span></details>
+          <p id="resultDetail" class="result-detail"></p>
+          <button class="primary-button" id="resultButton">つぎへ</button>
+        </div>
+      </section>
+      <section class="overlay hidden" id="pausePanel" aria-modal="true" role="dialog" aria-label="一時停止">
+        <div class="modal-card pause-card">
+          <h2>ひと休み</h2>
+          <p>注文の時計は止まっています。<br>進行中の配膳は完了してから再開できます。</p>
+          <ul class="play-guide">
+            <li><b>一皿の作り方</b>同じネタを3個回収すると1皿。余りの1〜2個は次の手に持ち越します。</li>
+            <li><b>包丁</b>4回の有効な交換でチャージ。選んだ寿司1マスを回収。</li>
+            <li><b>お皿まわし</b>5回でチャージ。手数を使わず寿司を並べ替えます。</li>
+            <li><b>わさび玉</b>6回でチャージ。選んだ場所の周囲3×3を回収。</li>
+            <li><b>かっぱ特急</b>交換で寿司を30個消すと出発準備完了。注文中のネタを1種類まとめて回収し、レーンでお届け。手数を使わず1ステージ2回まで。</li>
+            <li><b>サラダ軍艦</b>5個を一直線にそろえて作成。隣の寿司と交換すると同じネタを全消し。</li>
+          </ul>
+          <button class="volume-link" id="pauseVolume" aria-haspopup="dialog" aria-controls="volumeDialog">音量設定</button>
+          <button class="primary-button" id="resumeButton">つづける</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="volumeDialog" aria-labelledby="volumeTitle">
+      <header>
+        <h2 id="volumeTitle">音量設定</h2>
+        <button id="muteToggle" type="button">音をオンにする</button>
+      </header>
+      <div class="volume-row master-volume">
+        <label for="masterVolume">全体の音量</label><output id="masterPercent" for="masterVolume"></output>
+        <input id="masterVolume" type="range" min="0" max="100" />
+      </div>
+      <div class="volume-row">
+        <label for="musicVolume">BGM</label><output id="musicPercent" for="musicVolume"></output>
+        <input id="musicVolume" type="range" min="0" max="100" />
+      </div>
+      <div class="volume-row">
+        <label for="effectsVolume">効果音</label><output id="effectsPercent" for="effectsVolume"></output>
+        <input id="effectsVolume" type="range" min="0" max="100" />
+      </div>
+      <div class="volume-row">
+        <label for="voiceVolume">掛け声</label><output id="voicePercent" for="voiceVolume"></output>
+        <input id="voiceVolume" type="range" min="0" max="100" />
+      </div>
+      <div class="auditions" role="group" aria-label="効果音の試聴">
+        <button type="button" data-audition="chain" disabled>連鎖</button>
+        <button type="button" data-audition="train" disabled>かっぱ特急</button>
+        <button type="button" data-audition="clear" disabled>クリア</button>
+      </div>
+      <p id="volumeStatus" role="status"></p>
+      <button id="closeVolume" type="button">閉じる</button>
+    </dialog>
+    <audio id="bgm" preload="auto" src="assets/AudioClip/kappa-kaiten-bgm-v1.mp3"></audio>
+    <script src="gb/ks-env.js?v=1"></script><script src="gb/ks-host.js?v=1"></script><script src="sushi-fx.js?v=sound-25-gb1"></script>
+    <script src="app.js?v=sound-25-gb1"></script>
+  </body>
+</html>

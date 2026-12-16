@@ -1,0 +1,253 @@
+/* 道具は台皿を使わず、カウンターにそのまま置く。 */
+.booster .tool-knife {
+  width: 58px;
+  height: 38px;
+  transform: rotate(-14deg);
+}
+
+.booster .tool-knife::before {
+  z-index: 1;
+  left: 0;
+  top: 11px;
+  width: 43px;
+  height: 15px;
+  border: 2px solid #f8ffff;
+  border-radius: 3px 2px 2px 8px;
+  background: linear-gradient(135deg, #9bc4ca 0 22%, #eafcff 23% 49%, #fff 50% 73%, #7faab1 74%);
+  clip-path: polygon(0 50%, 14% 5%, 100% 5%, 100% 95%, 14% 95%);
+  transform: none;
+  box-shadow: 0 2px #5e878d, inset 0 2px rgba(255,255,255,.82);
+}
+
+.booster .tool-knife::after {
+  z-index: 2;
+  left: 37px;
+  top: 6px;
+  width: 17px;
+  height: 25px;
+  border: 2px solid #673122;
+  border-radius: 5px 8px 8px 5px;
+  background: linear-gradient(90deg, #75301f, #d37b49 48%, #84351f);
+  transform: none;
+  box-shadow: inset 3px 0 rgba(255,205,130,.48), 0 2px #5c281d;
+}
+
+.booster-impact.knife .tool-knife {
+  transform: scale(1.55) rotate(-14deg);
+}
+
+/* わさびは尖らせず、寿司屋のすりおろしわさびらしい丸い山にする。 */
+.booster .tool-wasabi,
+.booster-impact .tool-wasabi {
+  width: 46px;
+  height: 34px;
+  margin-top: 3px;
+  border: 2px solid #ddffa2;
+  border-radius: 52% 48% 48% 52% / 58% 58% 42% 42%;
+  background: radial-gradient(ellipse at 34% 21%, #f7ffd7 0 7%, #cef77b 8% 24%, #82d256 43%, #3c9940 69%, #1c6332 100%);
+  clip-path: none;
+  box-shadow: inset -5px -5px rgba(10,86,37,.28), inset 3px 3px rgba(244,255,173,.36), 0 3px 0 #24592f;
+  transform: none;
+}
+
+.booster .tool-wasabi::before,
+.booster-impact .tool-wasabi::before {
+  left: 9px;
+  top: 13px;
+  width: 28px;
+  height: 3px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(25,108,43,.62);
+  box-shadow: 2px 7px 0 rgba(25,108,43,.56), -1px 14px 0 rgba(25,108,43,.48);
+}
+
+.booster .tool-wasabi::after,
+.booster-impact .tool-wasabi::after {
+  left: 11px;
+  top: 6px;
+  width: 12px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,222,.76);
+  box-shadow: none;
+  filter: none;
+}
+
+.booster-impact.wasabi .tool-wasabi {
+  transform: scale(1.45);
+}
+
+.special-hero.tea {
+  width: min(42vw, 158px);
+  height: min(42vw, 158px);
+  filter: drop-shadow(0 7px 4px rgba(58,36,8,.56)) drop-shadow(0 0 24px #dcff8e);
+}
+
+.tea-steam {
+  position: absolute;
+  z-index: 10;
+  width: 16px;
+  height: 34px;
+  border: 4px solid rgba(246,255,198,.9);
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 60% 0 0 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(24deg);
+  filter: drop-shadow(0 0 6px #d4ff84);
+  animation: tea-steam-rise .86s ease-out forwards;
+}
+
+.tea-move-token {
+  position: absolute;
+  z-index: 9;
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border: 3px solid #fff2a6;
+  border-radius: 50%;
+  color: #fffdf0;
+  background: radial-gradient(circle at 32% 25%, #f5ffbf 0 8%, #8acf55 27%, #287848 72%);
+  box-shadow: 0 0 12px #d9ff86, 0 3px #195338;
+  font: 900 18px/1 Impact, "Avenir Next", sans-serif;
+  text-shadow: 0 2px #20583d;
+  transform: translate(-50%, -50%);
+  animation: tea-move-token .82s cubic-bezier(.18,.78,.25,1) forwards;
+}
+
+.move-badge.tea-refill {
+  animation: tea-refill .72s ease-out both;
+}
+
+@keyframes tea-steam-rise {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(24deg) scale(.55); }
+  22% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--drift)), calc(-50% - 72px)) rotate(44deg) scale(1.22); }
+}
+
+@keyframes tea-move-token {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.35); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1.14); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.56); }
+}
+
+@keyframes tea-refill {
+  0%, 100% { transform: none; filter: none; }
+  30% { transform: scale(1.16); filter: brightness(1.28) drop-shadow(0 0 9px #ddff85); }
+  62% { transform: scale(.94); filter: brightness(1.15) drop-shadow(0 0 5px #ddff85); }
+}
+
+/* 既製CSSの包丁ではなく、接続部まで一体になった専用アイコンを使う。 */
+img.tool-icon.tool-knife,
+.booster img.tool-icon.tool-knife {
+  width: 59px;
+  height: 42px;
+  margin: 0 auto -1px;
+  object-fit: contain;
+  transform: none;
+  filter: drop-shadow(0 2px 1px rgba(58,24,12,.5));
+}
+
+.booster-impact.knife img.tool-icon.tool-knife {
+  width: 118px;
+  height: 82px;
+  transform: none;
+  filter: drop-shadow(0 5px 3px rgba(58,24,12,.54));
+}
+
+/* スコア用の星ゲージを、大将が寿司を受け取るおまかせゲージへ置き換える。 */
+.omakase-meter {
+  position: absolute;
+  z-index: 4;
+  top: 2px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  width: 238px;
+  min-height: 90px;
+  padding: 0;
+  color: #77371f;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 1px #fff9e5, 0 0 3px #fff9e5;
+}
+
+.chef-portrait {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 100px;
+  align-self: flex-end;
+  height: 90px;
+  overflow: visible;
+}
+
+.chef-portrait::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  bottom: 23px;
+  width: 12px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,123,105,.78);
+  box-shadow: -37px 0 rgba(255,123,105,.78);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+
+.chef-portrait img {
+  position: absolute;
+  bottom: -5px;
+  left: -11px;
+  width: 117px;
+  height: 110px;
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 2px 1px rgba(92,42,23,.28));
+  transition: transform .18s ease;
+}
+
+.chef-portrait.soft img { transform: rotate(-1deg) scale(1.02); }
+.chef-portrait.smile img { transform: rotate(-2deg) scale(1.05); }
+.chef-portrait.ready img { filter: drop-shadow(0 0 5px rgba(255,224,113,.72)); transform: rotate(-2deg) scale(1.08); }
+.chef-portrait.soft::after,
+.chef-portrait.smile::after,
+.chef-portrait.ready::after { opacity: 1; }
+.chef-portrait.ready img { animation: chef-ready .56s ease-in-out infinite alternate; }
+
+.omakase-info { min-width: 0; flex: 1; display: grid; grid-template-columns: 1fr; align-items: center; gap: 1px; padding: 6px 0 4px; }
+.omakase-info small { color: #9b4028; font-size: 11px; font-weight: 900; letter-spacing: .06em; }
+.omakase-info strong { color: #74331e; font: 900 15px/1 Impact, "Avenir Next", sans-serif; letter-spacing: .035em; }
+.omakase-track { width: 100%; height: 12px; margin-top: 5px; overflow: hidden; border: 2px solid #ae5233; border-radius: 8px; background: rgba(255,250,229,.9); box-shadow: inset 0 2px rgba(108,51,27,.14), 0 1px rgba(255,255,255,.74); }
+.omakase-track i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f0a93a, #ffe77e 54%, #fff8be); box-shadow: inset 0 2px rgba(255,255,255,.7), 0 0 8px #ffe675; transition: width .38s cubic-bezier(.19,.8,.29,1); }
+.omakase-meter.ready .omakase-track { border-color: #e3942d; box-shadow: inset 0 2px rgba(255,255,238,.75), 0 0 11px #ffdc62, 0 1px rgba(255,255,255,.74); }
+
+.special-target.omakase { border-color: #fff0a1; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255,242,139,.9) 0deg 12deg, rgba(216,68,42,.8) 13deg 26deg); box-shadow: 0 0 12px #ffcf55, 0 0 27px rgba(221,67,42,.9), inset 0 0 10px #fff7b2; }
+.special-impact.omakase { color: #ef7140; border-color: #fff0a4; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,230,.98), rgba(255,204,78,.82) 33%, rgba(217,72,45,.67) 58%, transparent 72%); box-shadow: 0 0 22px #ffcf57; }
+
+.omakase-chef-hero { position: absolute; z-index: 15; width: min(58vw, 248px); height: min(72vw, 340px); object-fit: contain; pointer-events: none; mix-blend-mode: screen; filter: drop-shadow(0 5px 4px rgba(71,28,15,.62)); transform: translate(-50%, -50%); animation: omakase-chef-hero 1.12s cubic-bezier(.17,.76,.24,1) both; }
+
+.omakase-fly { position: absolute; z-index: 2; width: 30px; height: 30px; object-fit: contain; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(60,32,15,.5)) drop-shadow(0 0 4px #fff0a6); transform: translate(-50%, -50%); animation: omakase-fly .7s cubic-bezier(.18,.78,.25,1) forwards; }
+.omakase-projectile { position: absolute; z-index: 13; width: 74px; height: 74px; object-fit: contain; pointer-events: none; filter: drop-shadow(0 4px 3px rgba(77,30,16,.62)) drop-shadow(0 0 12px #ffe276); transform: translate(-50%, -50%); animation: omakase-projectile .72s cubic-bezier(.14,.69,.24,1) forwards; }
+
+@keyframes chef-ready { to { transform: rotate(2deg) translateY(-3px) scale(1.1); } }
+@keyframes omakase-chef-hero { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(-8deg); } 22% { opacity: 1; transform: translate(-50%, -50%) scale(1.08) rotate(2deg); } 67% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -56%) scale(1.06); } }
+@keyframes omakase-fly { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.95) rotate(-10deg); } 62% { opacity: 1; transform: translate(calc(-50% + var(--dx-mid)), calc(-50% + var(--dy-mid))) scale(.72) rotate(250deg); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2) rotate(410deg); } }
+@keyframes omakase-projectile { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.28) rotate(-18deg); } 16% { opacity: 1; } 78% { opacity: 1; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.05) rotate(338deg); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.6) rotate(410deg); } }
+
+@media (max-height: 680px) {
+  .omakase-meter { top: 4px; transform: scale(.82); transform-origin: top right; }
+}
+
+/* 背の低いスマホでは、後から追加した道具バーの高さを含めて盤面とメーターが重ならないように収める。 */
+@media (max-height: 680px) {
+  .board-wrap { width: min(72vh, 310px); margin-top: 43px; padding: 8px; border-width: 5px; }
+  .boosters { height: 72px; padding: 9px 9px 2px; }
+  .booster { width: 72px; height: 62px; }
+  .booster .tool-icon { width: 42px; height: 36px; }
+  .booster .tool-wasabi { width: 39px; height: 35px; }
+}

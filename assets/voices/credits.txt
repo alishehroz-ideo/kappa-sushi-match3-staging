@@ -1,0 +1,9 @@
+Generated for this game with Runway, 2026-11-12.
+Workspace: Playfinitykk (Standard).
+Voice: Kano - Cute & Anime, Japanese. Model: Eleven v3, Natural.
+Delivery tag: [excited]. No official Kappa Sushi character voice is claimed.
+serve.mp3: へいっ、お待ち！
+chain.mp3: どんどん握るよ！
+festival.mp3: おすし祭りだー！
+thanks.mp3: みんな、ありがとう！
+Game starts muted. Voice plays only when the player enables sound.
